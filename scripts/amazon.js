@@ -24,6 +24,14 @@ const products = [{
   },
   priceCents: 799
 
+}, {
+  image: 'images/products/black-2-slot-toaster.jpg',
+  name: '2 Slot Toaster - Black',
+  rating: {
+    stars: 5,
+    count: 2197
+  },
+  priceCents: 1899
 }];
 
 let productsHTML = '';
@@ -32,7 +40,7 @@ products.forEach((product) => {
   productsHTML += `<div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
-            src = " ${product.image}"           
+            src = "${product.image}"           
           </div>
 
           <div class="product-name limit-text-to-2-lines">
@@ -41,7 +49,8 @@ products.forEach((product) => {
 
           <div class="product-rating-container">
             <img class="product-rating-stars"
-            ${product.rating.stars * 10}
+            src = "${product.rating.stars * 10}"            
+            
             <div class="product-rating-count link-primary">
               ${product.rating.count}
             </div>
