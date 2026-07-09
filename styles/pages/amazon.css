@@ -154,3 +154,24 @@
   padding: 8px;
   border-radius: 50px;
 }
+
+.quantity-input {
+  width: 30px;
+  display: none;
+}
+.save-quantity-link {
+  display: none;
+}
+.is-editing .quantity-input {
+  display: inline-block;
+}
+.is-editing .save-quantity-link {
+  display: inline-block;
+}
+.is-editing .quantity-label {
+  display: none;
+}
+.is-editing .update-quantity-link {
+  display: none;
+}
+

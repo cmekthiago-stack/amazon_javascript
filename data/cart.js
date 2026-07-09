@@ -30,9 +30,9 @@ export function addToCart(productId) {
         matchingItem.quantity++;
       } else { 
          cart.push ({
-        productId: productId,
-        quantity: 1,
-        deliveryOptionId: '1'
+          productId: productId,
+          quantity: 1,
+          deliveryOptionId: '1'
       });        
       } 
       saveToStorage();   
@@ -62,6 +62,20 @@ export function removeFromCart(productId) {
 
     matchingItem.deliveryOptionId = deliveryOptionId;
 
-    saveToStorage();
-  
+    saveToStorage();  
  }
+
+export function updateQuantity(productId, quantity) {
+  let matchingItem;
+
+  cart.forEach((cartItem) => {
+    if (productId === cartItem.productId) {
+      matchingItem = cartItem;
+    }
+  });
+
+  if (matchingItem) {
+    matchingItem.quantity = quantity;
+    saveToStorage();
+  }
+}
