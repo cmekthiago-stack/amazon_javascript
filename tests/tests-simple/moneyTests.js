@@ -29,6 +29,12 @@ if(formatCurrency(1000.04) === '10.00') {
   console.log('Failed');
 }
 
+if(formatCurrency(2000.04) === '20.00') {
+  console.log('Passed');
+} else {
+  console.log('Failed');
+}
+
 
 console.log('Works with zeros');
 
