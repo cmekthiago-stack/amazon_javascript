@@ -41,7 +41,7 @@ export function renderOrderSummary() {
           </div>
 
           <div class="delivery-options">
-            <div class="delivery-options-title js-delivery-options-title-${matchingProduct.id}-${deliveryOption.id}">Delivery Options:</div>Choose a delivery option:</div>
+            <div class="delivery-options-title">Choose a delivery option:</div>
             ${deliveryOptionsHTML(matchingProduct, cartItem)}
           </div>
         </div>
