@@ -58,7 +58,19 @@ class Clothing extends Product {
   }
   
 }
+/*
+const date = new Date();
+console.log(date);
+console.log(date.toLocaleDateString());
+*/
+/*
+function logThis(){
+  console.log(this)
+}
+logThis();
+logThis.call('sasa')
 
+*/
 
 export const products = [
   {
@@ -720,6 +732,9 @@ export const products = [
     ]
   }
 ].map((productDetails) => {
+  if(productDetails.type === 'clothing'){
+    return new Clothing (productDetails);
+
+  }
   return new Product(productDetails);
 });
-console.log(products);
