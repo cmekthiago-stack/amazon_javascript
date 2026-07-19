@@ -9,26 +9,22 @@ import {loadCart} from '../data/cart.js';
 
 
 async function loadPage(){
-  //throw 'error1';
   try {   
-  await loadProductsFetch();
+    await loadProductsFetch();
 
-  await new Promise((resolve, reject) => {
-    //throw 'error2';
-    loadCart(() => {
-      //reject('error3');
-      resolve();
+    await new Promise((resolve) => {
+      loadCart(() => {
+        resolve();
+      });
     });
-  });
 
   } catch (error) {
-    console.log('unexpected error occured. Please try again')
+    console.log('unexpected error occured. Please try again');
   }
 
-  renderOrderSummary();
-  renderPaymentSummary();
   renderCheckoutHeader();
-
+  renderOrderSummary();
+  renderPaymentSummary();   // This should be last
 }
 loadPage();
 
