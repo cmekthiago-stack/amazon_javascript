@@ -72,9 +72,9 @@ function renderProductsGrid(){
               </select>
             </div>
 
-            ${product.extraInfoHTML()}
-
             <div class="product-spacer"></div>
+
+            ${product.extraInfoHTML()}
 
             <div class="added-to-cart">
               <img src="images/icons/checkmark.png">
@@ -87,34 +87,43 @@ function renderProductsGrid(){
             </button>
           </div>`;        
   });
-  document.querySelector('.js-products-grid').innerHTML = productsHTML;  
-}
-function updateCartQuantity(){
-  let cartQuantity = 0;
+  document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
-      cart.forEach((cartItem) => {
-      cartQuantity += cartItem.quantity;
-    });
-
-    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+  attachAddToCartListeners();
+  updateCartQuantity();
 }
 
-document.querySelectorAll('.js-add-to-cart')
-  .forEach((button) => {
-    button.addEventListener('click',()=> {
+function attachAddToCartListeners(){
+  document.querySelectorAll('.js-add-to-cart').forEach((button) => {
+    button.addEventListener('click', () => {
       const productId = button.dataset.productId;
 
       addToCart(productId);
-      updateCartQuantity();      
-    
+      updateCartQuantity();
     });
   });
-  document.querySelector('.js-search-button')
-    .addEventListener('click', () => {
-      const search = document.querySelector('.js-search-bar').value;
-      window.location.href = `amazon.html?search=${search}`;
-    });
-  document.querySelector('.js-search-bar')
+}
+
+function updateCartQuantity(){
+  let cartQuantity = 0;
+
+  cart.forEach((cartItem) => {
+    cartQuantity += cartItem.quantity;
+  });
+
+  const cartQuantityElement = document.querySelector('.js-cart-quantity');
+  if (cartQuantityElement) {
+    cartQuantityElement.innerHTML = cartQuantity;
+  }
+}
+
+document.querySelector('.js-search-button')
+  .addEventListener('click', () => {
+    const search = document.querySelector('.js-search-bar').value;
+    window.location.href = `amazon.html?search=${search}`;
+  });
+
+document.querySelector('.js-search-bar')
   .addEventListener('keydown', (event) => {
     if (event.key === 'Enter') {
       const searchTerm = document.querySelector('.js-search-bar').value;

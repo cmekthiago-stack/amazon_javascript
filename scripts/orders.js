@@ -41,11 +41,35 @@ let ordersHTML = '';
     `;
   });
 
+
+  document.querySelector('.js-orders-grid').innerHTML = ordersHTML;
+
+  document.querySelectorAll('.js-buy-again').forEach((button) => {
+    button.addEventListener('click', () => {
+      addToCart(button.dataset.productId);
+
+     
+      button.innerHTML = 'Added';
+      setTimeout(() => {
+        button.innerHTML = `
+          <img class="buy-again-icon" src="images/icons/buy-again.png">
+          <span class="buy-again-message">Buy it again</span>
+        `;
+      }, 1000);
+    });
+  });
+}
+
+
 function productsListHTML(order) {
   let productsListHTML = '';
 
   order.products.forEach((productDetails) => {
     const product = getProduct(productDetails.productId);
+
+    if (!product) {
+      return;
+    }
 
     productsListHTML += `
       <div class="product-image-container">
@@ -85,22 +109,5 @@ function productsListHTML(order) {
 
     return productsListHTML;
   }
-
-  document.querySelector('.js-orders-grid').innerHTML = ordersHTML;
-
-  document.querySelectorAll('.js-buy-again').forEach((button) => {
-    button.addEventListener('click', () => {
-      addToCart(button.dataset.productId);
-     
-      button.innerHTML = 'Added';
-      setTimeout(() => {
-        button.innerHTML = `
-          <img class="buy-again-icon" src="images/icons/buy-again.png">
-          <span class="buy-again-message">Buy it again</span>
-        `;
-      }, 1000);
-    });
-  });
-}
 
 loadPage();

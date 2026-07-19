@@ -1,5 +1,5 @@
-import {getOrder} from '../data/orders.js';
-import {getProduct, loadProductsFetch} from '../data/products.js';
+import {getOrder} from '../../data/orders.js';
+import {getProduct, loadProductsFetch} from '../../data/products.js';
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 
 async function loadPage() {
@@ -11,18 +11,61 @@ async function loadPage() {
 
   const order = getOrder(orderId);
   const product = getProduct(productId);
- 
+
+  const trackingContainer = document.querySelector('.js-order-tracking');
+
+  if (!trackingContainer) {
+    return;
+  }
+
+  if (!order || !product) {
+    trackingContainer.innerHTML = `
+      <a class="back-to-orders-link link-primary" href="orders.html">
+        View all orders
+      </a>
+      <div class="delivery-date">
+        Tracking information is unavailable for this order.
+      </div>
+      <div class="product-info">
+        Please open this page from a valid order entry.
+      </div>
+    `;
+    return;
+  }
+
   let productDetails;
-  order.products.forEach((details) => {
+  order.products?.forEach((details) => {
     if (details.productId === product.id) {
       productDetails = details;
     }
   });
 
+  if (!productDetails) {
+    trackingContainer.innerHTML = `
+      <a class="back-to-orders-link link-primary" href="orders.html">
+        View all orders
+      </a>
+      <div class="delivery-date">
+        Tracking details are not available for this item yet.
+      </div>
+      <div class="product-info">
+        Please try again later or select a different order.
+      </div>
+    `;
+    return;
+  }
+
   const today = dayjs();
   const orderTime = dayjs(order.orderTime);
   const deliveryTime = dayjs(productDetails.estimatedDeliveryTime);
-  const percentProgress = ((today - orderTime) / (deliveryTime - orderTime)) * 100;
+  const isValidRange = orderTime.isValid() && deliveryTime.isValid() && deliveryTime.diff(orderTime) > 0;
+  let percentProgress = 0;
+
+  if (isValidRange) {
+    percentProgress = ((today - orderTime) / (deliveryTime - orderTime)) * 100;
+  }
+
+  const safePercent = Number.isFinite(percentProgress) ? Math.max(0, Math.min(percentProgress, 100)) : 0;
   const deliveredMessage = today < deliveryTime ? 'Arriving on' : 'Delivered on';
 
   const trackingHTML = `
@@ -46,30 +89,30 @@ async function loadPage() {
 
     <img class="product-image" src="${product.image}">
 
-<div class="progress-labels-container">
+    <div class="progress-labels-container">
       <div class="progress-label ${
-        percentProgress < 50 ? 'current-status' : ''
+        safePercent < 50 ? 'current-status' : ''
       }">
         Preparing
       </div>
-    <div class="progress-label ${
-      (percentProgress >= 50 && percentProgress < 100) ? 'current-status' : ''
+      <div class="progress-label ${
+        (safePercent >= 50 && safePercent < 100) ? 'current-status' : ''
       }">
         Shipped
       </div>
       <div class="progress-label ${
-        percentProgress >= 100 ? "current-status" : ''
+        safePercent >= 100 ? 'current-status' : ''
       }">
         Delivered
       </div>
     </div>
 
     <div class="progress-bar-container">
-     <div class="progress-bar" style="width: ${percentProgress}%;"></div>
+      <div class="progress-bar" style="width: ${safePercent}%;"></div>
     </div>
   `;
 
-  document.querySelector('.js-order-tracking').innerHTML = trackingHTML;
+  trackingContainer.innerHTML = trackingHTML;
 }
 
 loadPage();
