@@ -89,9 +89,9 @@ function deliveryOptionsHTML(matchingProduct, cartItem) {
   return html;
 }
 
-// Attach event listeners after rendering
+
 function attachEventListeners() {
-  // Update
+
   document.querySelectorAll('.js-update-link').forEach(link => {
     link.addEventListener('click', () => {
       const productId = link.dataset.productId;
@@ -99,7 +99,7 @@ function attachEventListeners() {
     });
   });
 
-  // Save
+
   document.querySelectorAll('.js-save-link').forEach(link => {
     link.addEventListener('click', () => {
       const productId = link.dataset.productId;
@@ -111,7 +111,7 @@ function attachEventListeners() {
     });
   });
 
-  // Delete
+  
   document.querySelectorAll('.js-delete-link').forEach(link => {
     link.addEventListener('click', () => {
       removeFromCart(link.dataset.productId);
@@ -119,7 +119,7 @@ function attachEventListeners() {
     });
   });
 
-  // Delivery Option Change
+  
   document.querySelectorAll('.js-delivery-option').forEach(option => {
     option.addEventListener('click', () => {
       updateDeliveryOption(option.dataset.productId, option.dataset.deliveryOptionId);

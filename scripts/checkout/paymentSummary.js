@@ -87,7 +87,7 @@ export function renderPaymentSummary (){
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-              cart: cart   // ← Make sure this matches the expected format
+              cart: cart   
             })
           });
 
